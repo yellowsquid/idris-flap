@@ -13,7 +13,7 @@ public export
 record Proof (0 a : Type) (0 p : a -> Type) (0 b : Type) where
   constructor Because
   does : Maybe a
-  reason : WhenJust p b does
+  reason : Lazy (WhenJust p b does)
 
 %name Proof p, q
 

@@ -189,7 +189,7 @@ collectChainTypeErrs penv1 penv2 fenv1 fenv2 (Update {nil1 = False} p f ps) =
   )
   :: collectChainTypeErrs [<] (penv2 ++ penv1) [<] (fenv2 ++ fenv1) ps
 collectChainTypeErrs penv1 penv2 fenv1 fenv2 (Update {nil1 = True} p f ps) =
-  let sets = [follow penv1 penv2 fenv1 fenv2 p, peekChain penv2 ps] in
+  let sets = [peek penv2 p <+> follow penv1 penv2 fenv1 fenv2 p, peekChain penv2 ps] in
   (  (if allDisjoint @{set} sets then [] else [SeqAmbiguous $ map toList sets])
   ++ collectTypeErrs penv1 penv2 fenv1 fenv2 p
   )
